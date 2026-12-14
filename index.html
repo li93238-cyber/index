@@ -188,6 +188,42 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,v
 .bar2 i{background:var(--ac)}
 .bdg{background:var(--dan);color:#fff}
 @media print{body::before{display:none}}
+/* ===== tanlov oynalari va fon ===== */
+button.pk{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;min-width:120px;max-width:100%;font-weight:600}
+button.pk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button.pk.open{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent)}
+.pp{position:fixed;z-index:100;background:var(--gc);border:.5px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.28);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);padding:6px;animation:ppin .16s cubic-bezier(.2,.8,.2,1);color:var(--ink)}
+@keyframes ppin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.pl{max-height:min(320px,60vh);overflow:auto}
+.pi{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:500}
+.pi:hover{background:var(--fill)}
+.pi.on{color:var(--ac);font-weight:700}
+.pi.ph{color:var(--mut)}.pi.dis{opacity:.4;cursor:default}
+.pr{display:flex;align-items:stretch;gap:4px}
+.pc{flex:1;max-height:220px;overflow:auto;text-align:center}
+.pc .pi{justify-content:center;padding:9px 8px}
+.pc .pi.on{background:var(--ac);color:var(--acx)}
+.pcol{align-self:center;font-weight:700;opacity:.5}
+.pf{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.pbtn{min-height:36px;padding:0 14px;border-radius:10px;font-size:.92em}
+.pbtn.pri{background:var(--ac);color:var(--acx)}
+.pd{width:290px;padding:6px}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 8px}
+.pn{min-height:34px;width:34px;padding:0;font-size:1.3em;border-radius:99px}
+.pg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.pg .w{font-style:normal;font-size:.75em;color:var(--mut);padding:4px 0}
+.pg .dd{padding:9px 0;border-radius:99px;cursor:pointer;font-weight:500}
+.pg .dd:hover{background:var(--fill)}
+.pg .dd.td{color:var(--ac);font-weight:700}
+.pg .dd.on{background:var(--ac);color:var(--acx)}
+#bgimg{position:fixed;inset:0;z-index:-2;background-size:cover;background-position:center;pointer-events:none}
+body.hasbg::before{background:linear-gradient(color-mix(in srgb,var(--bg) 22%,transparent),color-mix(in srgb,var(--bg) 22%,transparent))}
+body.hasbg .top{background:var(--gc);border-radius:18px;padding:10px 14px;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
+.bgpv{height:150px;border-radius:16px;background:var(--fill) center/cover;display:grid;place-items:center;color:var(--mut);font-weight:600;cursor:pointer;border:.5px solid var(--line)}
+.bgsw{display:flex;gap:10px;margin:10px 0 4px}
+.bgsw .sw{width:38px;height:38px;border-radius:99px;cursor:pointer;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bgsw .sw.on{border-color:var(--ac)}
+@media print{#bgimg,.pp{display:none!important}}
 #print{display:none}
 @media print{
 @page{size:A4;margin:8mm 10mm}
@@ -281,7 +317,7 @@ async function confirmSelf(){const img=small($("cv"));$("ok").classList.add("off
  if(!q.ok){$("ok").textContent="Tasdiqlash";chk();hint(q.err||"Saqlab bo‘lmadi");return}
  $("mo").innerHTML=`<div class="ov"><div class="mo" style="text-align:center"><div class="pp" style="font-size:56px;color:var(--ac)">✓</div><h3>Imzo qabul qilindi</h3><p>To‘lov bo‘limiga mobil ilovadan yuborildi: <b>${fmt(q.total)} so‘m</b></p><p class="sub" style="margin:0 0 10px">Admin tasdiqlagach kassadan oling.</p><button class="pri" data-a="cancel">Yopish</button></div></div>`;loadMe()}
 const keypad=()=>`<div class="kd">${[0,1,2,3].map(i=>`<i class="${i<kp.length?"f":""}"></i>`).join("")}</div><p class="er" id="er" style="text-align:center;min-height:22px;margin:0"></p><div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="kd:${n}">${n}</button>`).join("")}<button class="kx" data-a="kb" aria-label="O‘chirish">⌫</button><button data-a="kd:0">0</button><button class="pri" data-a="ke">Enter</button></div>`;
-const loginView=()=>`<div class="lgn" id="lgn"><div class="lgh"><h1>Tushlik puli</h1><button data-a="theme">Tema: ${TN[T]}</button></div><p class="sub" style="margin:0 0 4px;text-align:center">PIN kodingizni kiriting</p>${keypad()}</div>`;
+const loginView=()=>`<div class="lgn" id="lgn"><div class="lgh"><h1>Tushlik puli</h1><button data-a="bg">Fon</button> <button data-a="theme">Tema: ${TN[T]}</button></div><p class="sub" style="margin:0 0 4px;text-align:center">PIN kodingizni kiriting</p>${keypad()}</div>`;
 const kpLd=on=>{const b=document.querySelector(".kp .pri");if(b)b.innerHTML=on?'<span class="spin s"></span>':"Enter"};
 const kpUpd=()=>document.querySelectorAll(".kd i").forEach((x,i)=>x.classList.toggle("f",i<kp.length));
 const kpErr=m=>{const e=$("er");if(e)e.textContent=m;if(m){const d=document.querySelector(".kd");if(d){d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}}};
@@ -334,7 +370,7 @@ setInterval(()=>{if(document.visibilityState!=="visible")return;const t=todayS()
 const bdg=n=>n?`<span class="bdg">${n}</span>`:"";
 const who=()=>{if(me)return `<div class="who"><span class="ck av" style="--h:${hue(me.name)}">${esc(ini(sh(me.name)))}</span><div><b>${esc(sh(me.name))}</b><small>Xodim</small></div></div>`;
  if(admin&&!kiosk)return `<div class="who"><span class="ck av" style="--h:${A2?270:160}">${A2?"2":"A"}</span><div><b>${A2?"Admin 2":"Admin"}</b><small>${A2?"Alohida hisob":"Asosiy admin"}</small></div></div>`;return ""};
-function head(emp){return `${who()}<div class="top"><div><h1>Tushlik puli${A2?'<span class="bd" style="margin:0 0 0 8px">Admin 2</span>':""}</h1><p class="sub">${WD[wd()]}, ${fdate()}${me?"":". Bir kishiga "+fmt(amt())+" so‘m"}</p></div><div><button data-a="theme">Tema: ${TN[T]}</button> ${emp&&!me?'<button data-a="mylogin">PIN bilan kirish</button> ':""}${me?'<button data-a="mylogout">Chiqish</button> ':""}${emp&&!me?'<button data-a="unlock">Admin</button>':""}${!emp?'<button data-a="kiosk">Xodimlar rejimi</button> <button data-a="logout">Chiqish</button>':""}</div></div>`+(emp?"":`<div class="tabs">${[["sign","Imzo"],["pay","To‘lov"+bdg(payRows.length)],["req","So‘rovlar"+bdg(reqs.length)],["today","Bugun"],["arch","Arxiv"],["tasks","Vazifalar"+bdg(tkPend)],["staff","Xodimlar"],["set","Sozlamalar"]].filter(t=>!A2||t[0]!=="set").map(t=>`<button class="${tab===t[0]?"on":""}" data-a="tab:${t[0]}">${t[1]}</button>`).join("")}</div>`)}
+function head(emp){return `${who()}<div class="top"><div><h1>Tushlik puli${A2?'<span class="bd" style="margin:0 0 0 8px">Admin 2</span>':""}</h1><p class="sub">${WD[wd()]}, ${fdate()}${me?"":". Bir kishiga "+fmt(amt())+" so‘m"}</p></div><div><button data-a="bg">Fon</button> <button data-a="theme">Tema: ${TN[T]}</button> ${emp&&!me?'<button data-a="mylogin">PIN bilan kirish</button> ':""}${me?'<button data-a="mylogout">Chiqish</button> ':""}${emp&&!me?'<button data-a="unlock">Admin</button>':""}${!emp?'<button data-a="kiosk">Xodimlar rejimi</button> <button data-a="logout">Chiqish</button>':""}</div></div>`+(emp?"":`<div class="tabs">${[["sign","Imzo"],["pay","To‘lov"+bdg(payRows.length)],["req","So‘rovlar"+bdg(reqs.length)],["today","Bugun"],["arch","Arxiv"],["tasks","Vazifalar"+bdg(tkPend)],["staff","Xodimlar"],["set","Sozlamalar"]].filter(t=>!A2||t[0]!=="set").map(t=>`<button class="${tab===t[0]?"on":""}" data-a="tab:${t[0]}">${t[1]}</button>`).join("")}</div>`)}
 function card(e,i){const s=sigs[e.id],o=isOff(e),on=sel.has(e.id);
  let st="";if(s){const by=s.by&&s.by!==e.id?nmOf(s.by):"";st=s.paid?"To‘langan, "+(by?"pulni oldi: "+by:"o‘zi oldi"):"Imzo qo‘yilgan, to‘lov kutilmoqda"+(by?" ("+by+" oladi)":"");st+=", "+hm(s.ts)}else if(e.inactive)st="Nofaol";else if(o)st="Dam kuni";
  return `<button class="em ${s?"tk":on?"sel":""}" style="--i:${Math.min(i||0,14)}" ${s||o||e.inactive?(admin&&!kiosk?'data-dis="1"':"disabled"):""} data-a="pick:${e.id}"><span class="ck av" style="--h:${hue(e.name)}">${s||on?"✓":esc(ini(e.name))}</span><span class="nm">${nmH(e.name)}${e.intern?'<span class="bd">Stajor</span>':""}${e.inactive?'<span class="bd gr">Nofaol</span>':""}${st?`<small>${esc(st)}</small>`:""}</span></button>`}
@@ -459,6 +495,7 @@ function act(a,b){const[k,v]=a.split(":"),id=+v;
  else if(k==="tscancel")two(b,()=>api({action:"rmMany",pin:PIN,force:1,items:[...tsel].map(q=>date+"_"+q+(meal==="k"?"k":""))}).then(()=>{tsel.clear();last="";load()}));
  else if(k==="by"){sby=id;document.querySelectorAll("#byc button").forEach(x=>x.classList.toggle("on",x.dataset.a==="by:"+id));chk()}
  else if(k==="pb"){const ks=payRows.filter(x=>x.date+"_"+x.ts===v).map(x=>kx(x)),all=ks.every(q=>psel.has(q));ks.forEach(q=>all?psel.delete(q):psel.add(q));render()}
+ else if(k==="bg"){openBg()}
  else if(k==="theme"){T={auto:"light",light:"dark",dark:"auto"}[T];lsSet("ish_theme",T);applyT();render()}
  else if(k==="req")askReq();
  else if(k==="reqsend")sendReq();
@@ -530,4 +567,94 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id==="dt"&&t.value)
   else{PIN="";myPin=""}
   booting=false}
  await load();render();taskPoll();tkPopup()})();
+/* ===== Chiroyli tanlovlar (select/vaqt/sana) + orqa fon ===== */
+(function(){
+const CH='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.55"><path d="M6 9l6 6 6-6"/></svg>';
+const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const CL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.55"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const CA='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.55"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
+let pop=null,cur=null;
+const close=()=>{if(pop){pop.remove();pop=null}if(cur){cur.classList.remove("open");cur=null}};
+const fire=(el,n)=>el.dispatchEvent(new Event(n,{bubbles:true}));
+function open(btn,p,w){close();cur=btn;btn.classList.add("open");pop=p;p.className+=" pp";document.body.appendChild(p);
+ const r=btn.getBoundingClientRect();p.style.minWidth=Math.max(r.width,w||0)+"px";
+ const h=p.offsetHeight,pw=p.offsetWidth;let top=r.bottom+6;
+ if(top+h>innerHeight-8)top=r.top-h-6>8?r.top-h-6:Math.max(8,innerHeight-h-8);
+ p.style.top=top+"px";p.style.left=Math.max(8,Math.min(r.left,innerWidth-pw-8))+"px";return p}
+const mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const base=(el,b)=>{b.type="button";b.style.cssText=el.style.cssText;b.setAttribute("aria-label",el.getAttribute("aria-label")||"");b.dataset.pkb="1";el.dataset.pk="1";el.style.display="none";el.after(b)};
+function selX(s){const b=mk("button","pk");base(s,b);
+ const lab=()=>{const o=s.options[s.selectedIndex];return o?o.text:""};
+ const draw=()=>{b.innerHTML="<span>"+lab().replace(/</g,"&lt;")+"</span>"+CH};draw();
+ b.onclick=e=>{e.stopPropagation();if(cur===b){close();return}
+  const p=mk("div","pl");
+  [...s.options].forEach((o,i)=>{const it=mk("div","pi"+(i===s.selectedIndex?" on":"")+(o.disabled?" dis":"")+(o.value===""&&i===0?" ph":""),"<span></span>"+(i===s.selectedIndex?CK:""));
+   it.firstChild.textContent=o.text;
+   it.onclick=()=>{if(o.disabled)return;s.selectedIndex=i;close();fire(s,"input");fire(s,"change");draw()};p.appendChild(it)});
+  open(b,p);const on=p.querySelector(".on");if(on)on.scrollIntoView({block:"center"})}}
+const P2=n=>String(n).padStart(2,"0");
+function timeX(s){const b=mk("button","pk");base(s,b);
+ const draw=()=>{b.innerHTML="<span>"+(s.value||"--:--")+"</span>"+CL};draw();
+ b.onclick=e=>{e.stopPropagation();if(cur===b){close();return}
+  let [h,m]=(s.value||"").split(":");const now=new Date();
+  const p=mk("div","pt"),c1=mk("div","pc"),c2=mk("div","pc");
+  const set=()=>{if(h==null||h==="")h=P2(now.getHours());if(m==null||m==="")m="00";s.value=h+":"+m;fire(s,"input");fire(s,"change");draw();mark()};
+  const mark=()=>{c1.querySelectorAll(".pi").forEach(x=>x.classList.toggle("on",x.dataset.v===h));c2.querySelectorAll(".pi").forEach(x=>x.classList.toggle("on",x.dataset.v===m))};
+  for(let i=0;i<24;i++){const it=mk("div","pi",P2(i));it.dataset.v=P2(i);it.onclick=()=>{h=P2(i);set()};c1.appendChild(it)}
+  for(let i=0;i<60;i++){const it=mk("div","pi",P2(i));it.dataset.v=P2(i);it.onclick=()=>{m=P2(i);set()};c2.appendChild(it)}
+  const row=mk("div","pr");row.append(c1,mk("div","pcol",":"),c2);
+  const ft=mk("div","pf"),cl=mk("button","pbtn","Tozalash"),ok=mk("button","pbtn pri","Tayyor");cl.type=ok.type="button";
+  cl.onclick=()=>{s.value="";fire(s,"input");fire(s,"change");draw();close()};ok.onclick=()=>close();ft.append(cl,ok);
+  p.append(row,ft);open(b,p,190);mark();
+  [c1,c2].forEach((c,i)=>{const on=c.querySelector(".on")||c.children[i?0:now.getHours()];if(on)c.scrollTop=on.offsetTop-c.offsetHeight/2+on.offsetHeight/2})}}
+const MN=["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentyabr","Oktyabr","Noyabr","Dekabr"],DW=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+const iso=d=>d.getFullYear()+"-"+P2(d.getMonth()+1)+"-"+P2(d.getDate());
+function dateX(s){const b=mk("button","pk");base(s,b);
+ const fm=v=>v?v.split("-").reverse().join("."):"kk.oo.yyyy";
+ const draw=()=>{b.innerHTML="<span>"+fm(s.value)+"</span>"+CA};draw();
+ b.onclick=e=>{e.stopPropagation();if(cur===b){close();return}
+  const sv=s.value?new Date(s.value+"T12:00:00"):new Date();let y=sv.getFullYear(),mo=sv.getMonth();
+  const p=mk("div","pd");
+  const paint=()=>{p.innerHTML="";const hd=mk("div","ph"),pv=mk("button","pn","‹"),nx=mk("button","pn","›"),tt=mk("b","",MN[mo]+" "+y);pv.type=nx.type="button";
+   pv.onclick=ev=>{ev.stopPropagation();if(--mo<0){mo=11;y--}paint()};nx.onclick=ev=>{ev.stopPropagation();if(++mo>11){mo=0;y++}paint()};hd.append(pv,tt,nx);p.appendChild(hd);
+   const g=mk("div","pg");DW.forEach(d=>g.appendChild(mk("i","w",d)));
+   const f=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),td=iso(new Date());
+   for(let i=0;i<f;i++)g.appendChild(mk("i"));
+   for(let d=1;d<=n;d++){const v=y+"-"+P2(mo+1)+"-"+P2(d),x=mk("span","dd"+(v===s.value?" on":"")+(v===td?" td":""),d);x.onclick=()=>{s.value=v;close();fire(s,"input");fire(s,"change");draw()};g.appendChild(x)}
+   p.appendChild(g);const ft=mk("div","pf"),t=mk("button","pbtn","Bugun");t.type="button";t.onclick=()=>{s.value=td;close();fire(s,"input");fire(s,"change");draw()};ft.appendChild(t);p.appendChild(ft)};
+  paint();open(b,p,290)}}
+let raf=0;
+const scan=()=>{raf=0;document.querySelectorAll("select:not([data-pk])").forEach(selX);document.querySelectorAll('input[type=time]:not([data-pk])').forEach(timeX);document.querySelectorAll('input[type=date]:not([data-pk])').forEach(dateX)};
+new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true});scan();
+document.addEventListener("pointerdown",e=>{if(pop&&!pop.contains(e.target)&&!(cur&&cur.contains(e.target)))close()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+addEventListener("resize",close);
+document.addEventListener("scroll",e=>{if(pop&&!pop.contains(e.target))close()},true);
+
+/* ---- orqa fon ---- */
+const G={g1:"linear-gradient(135deg,#a1c4fd,#c2e9fb)",g2:"linear-gradient(135deg,#fbc2eb,#a6c1ee)",g3:"linear-gradient(135deg,#ffecd2,#fcb69f)",g4:"linear-gradient(135deg,#0f2027,#2c5364)",g5:"linear-gradient(135deg,#1e3c72,#6a11cb)"};
+const bgGet=()=>{try{return localStorage.getItem("ish_bg")||""}catch(e){return ""}};
+function bgApply(){const v=bgGet();let d=document.getElementById("bgimg");
+ if(!v){if(d)d.remove();document.body.classList.remove("hasbg");return}
+ if(!d){d=document.createElement("div");d.id="bgimg";document.body.prepend(d)}
+ d.style.backgroundImage=G[v]||'url("'+v+'")';document.body.classList.add("hasbg")}
+function bgPick(file,done){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.78);
+  try{localStorage.setItem("ish_bg",u);bgApply();done("")}catch(e){done("Rasm juda katta, boshqasini tanlang")}};
+  im.onerror=()=>done("Rasm o‘qilmadi");im.src=r.result};r.readAsDataURL(file)}
+window.openBg=function(){const ov=mk("div","ov"),m=mk("div","mo");m.style.cssText="max-width:380px;width:100%;padding:18px";
+ ov.appendChild(m);ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ const paint=()=>{const v=bgGet();m.innerHTML='<h3 style="margin:0 0 12px">Orqa fon</h3>';
+  const pv=mk("div","bgpv",v?"":"Rasm tanlash uchun bosing");pv.style.backgroundImage=v?(G[v]||'url("'+v+'")'):"";
+  const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.style.display="none";fi.setAttribute("data-pk","1");
+  fi.onchange=()=>{if(fi.files[0])bgPick(fi.files[0],er=>{paint();if(er){const p=mk("p","er",er);m.appendChild(p)}})};
+  pv.onclick=()=>fi.click();m.append(pv,fi);
+  m.appendChild(mk("p","",'<span style="color:var(--mut);font-size:.9em">Rasmni bosib o‘zgartiring yoki tayyor fonni tanlang</span>'));
+  const sw=mk("div","bgsw");Object.keys(G).forEach(k=>{const x=mk("span","sw"+(v===k?" on":""));x.style.background=G[k];x.onclick=()=>{try{localStorage.setItem("ish_bg",k)}catch(e){}bgApply();paint()};sw.appendChild(x)});m.appendChild(sw);
+  const ft=mk("div","pf"),rm=mk("button","",""),ok=mk("button","pri","Tayyor");rm.textContent="Fonni olib tashlash";rm.type=ok.type="button";rm.disabled=!v;
+  rm.onclick=()=>{try{localStorage.removeItem("ish_bg")}catch(e){}bgApply();paint()};ok.onclick=()=>ov.remove();ft.append(rm,ok);m.appendChild(ft)};
+ paint();document.body.appendChild(ov)};
+bgApply();
+})();
 </script></body></html>
