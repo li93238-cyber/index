@@ -706,11 +706,11 @@ function aktTake(f){hint("");const t=f.type||(/\.pdf$/i.test(f.name)?"applicatio
  if(t.indexOf("image/")===0){const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
    AK={name:(f.name||"akt").replace(/\.[A-Za-z0-9]+$/,"")+".jpg",mime:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]};aktPrev()};im.onerror=()=>hint("Rasmni o‘qib bo‘lmadi");im.src=u;return}
  hint("Faqat PDF yoki rasm yuklang")}
-function aktXhr(p,on){return new Promise(res=>{const x=new XMLHttpRequest();x.open("POST",API);x.timeout=120000;
- x.upload.onprogress=e=>{if(e.lengthComputable)on(Math.min(100,Math.round(e.loaded*100/e.total)))};x.upload.onload=()=>on(100);
- x.onload=()=>{try{res(JSON.parse(x.responseText))}catch(e){res({ok:false,err:"Javob xato, qayta urinib ko‘ring"})}};
- x.onerror=()=>res({ok:false,err:"Aloqa xatosi, qayta urinib ko‘ring"});x.ontimeout=()=>res({ok:false,err:"Javob kelmadi (2 daqiqa). Aloqani tekshiring"});
- x.send(JSON.stringify(p))})}
+async function aktXhr(p,on){const D=p.data,CH=90000,n=Math.ceil(D.length/CH),up=Date.now().toString(36)+Math.random().toString(36).slice(2,8);let done=0,fail=null;on(0);
+ const one=async i=>{for(let t=0;t<3&&!fail;t++){try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),45000);const r=await fetch(API,{method:"POST",body:JSON.stringify({action:"aktChunk",up,i,d:D.slice(i*CH,(i+1)*CH)}),signal:c.signal});clearTimeout(tm);const q=await r.json();if(q&&q.ok){done++;on(Math.min(99,Math.round(done*100/n)));return}}catch(e){}await new Promise(r=>setTimeout(r,600*(t+1)))}fail=fail||"Aloqa xatosi, qayta urinib ko‘ring"};
+ let nx=0;await Promise.all([0,1,2].map(async()=>{while(nx<n&&!fail){await one(nx++)}}));
+ if(fail)return{ok:false,err:fail};on(100);
+ const q=Object.assign({},p);delete q.data;q.up=up;q.n=n;return await api(q)}
 async function aktSend(){const m=$("akm").value.trim(),sn=$("aks").value.trim();
  if(!m){hint("Mijoz F.I.O. sini yozing");$("akm").focus();return}if(!sn){hint("Shartnoma ID sini yozing");$("aks").focus();return}if(!AK){hint("Faylni yuklang (PDF yoki rasm)");return}
  const b=$("aksend");b.disabled=true;b.classList.add("upl");
