@@ -484,6 +484,8 @@ body.hl-rh::before,body.hl-qh::before{background:radial-gradient(700px 500px at 
 .crpb i{position:absolute;width:30px;height:30px;background:#30d158;border-radius:50%;border:3px solid #fff;box-sizing:border-box}
 .crpb i[data-h=nw]{left:-15px;top:-15px}.crpb i[data-h=ne]{right:-15px;top:-15px}.crpb i[data-h=sw]{left:-15px;bottom:-15px}.crpb i[data-h=se]{right:-15px;bottom:-15px}
 .crpa{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}.crpa button{min-height:44px;background:#3a3a3c;color:#fff}.crpa button.pri{background:#30d158;color:#000}
+button.d{color:var(--dan);background:color-mix(in srgb,var(--dan) 13%,var(--card));border:1px solid color-mix(in srgb,var(--dan) 30%,transparent);font-weight:600;transition:background .15s,color .15s,transform .1s,border-color .15s}
+button.d:not(:disabled):hover{background:var(--dan);color:#fff;border-color:var(--dan)}button.d:not(:disabled):active{transform:scale(.96)}
 </style></head>
 <body>
 <div id="app"></div><div id="mo"></div><div id="print"></div><div id="pb"></div>
