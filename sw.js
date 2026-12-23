@@ -1,6 +1,6 @@
 // Oddiy xizmat ishchisi: o'rnatish imkonini beradi. Har doim yangi sahifani internetdan oladi,
 // internet bo'lmasa oxirgi saqlangan nusxani ko'rsatadi. Google Apps Script so'rovlariga tegmaydi.
-const C = "tp-v2";
+const C = "tp-v3";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -29,7 +29,7 @@ async function akj_run(id){
  await akj_put(db,"jobs",j);
  const hb=setInterval(()=>{j.hb=Date.now();akj_put(db,"jobs",j).catch(()=>{})},3000);
  const fin=async(st,err)=>{clearInterval(hb);j.st=st;j.err=err||"";j.hb=Date.now();await akj_put(db,"jobs",j).catch(()=>{})};
- const add=async()=>{j.addTried=1;await akj_put(db,"jobs",j).catch(()=>{});return akj_post(j.api,{action:"aktAdd",pin:j.pin,jid:j.id,mijoz:j.mijoz,shartnoma:j.shartnoma,re:j.re,fl:j.files.map(f=>({fname:f.fname,mime:f.mime,up:f.up,n:f.n}))},90000)};
+ const add=async()=>{j.addTried=1;await akj_put(db,"jobs",j).catch(()=>{});return akj_post(j.api,{action:"aktAdd",pin:j.pin,jid:j.id,mijoz:j.mijoz,shartnoma:j.shartnoma,tv:j.tv,re:j.re,fl:j.files.map(f=>({fname:f.fname,mime:f.mime,up:f.up,n:f.n}))},90000)};
  const ok=async()=>{j.done=j.total;await fin("ok");await akj_clr(db,id).catch(()=>{})};
  try{
   if(j.addTried){const q=await add();if(q&&q.ok){await ok();return}if(q&&q.err&&/uzildi/.test(q.err))reset();else{await fin("err",(q&&q.err)||"Aloqa xatosi");return}}
