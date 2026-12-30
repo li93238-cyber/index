@@ -2,7 +2,7 @@
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Tushlik puli"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
-<title>Tushlik puli, imzo</title>
+<title>Tushlik puli, imzo</title><script>try{if(localStorage.getItem("ish_ui")==="glass")document.documentElement.setAttribute("data-ui","glass")}catch(e){}</script>
 <style>
 :root{--bg:#f4f6f5;--card:#fff;--ink:#14231e;--mut:#66787a;--line:#dfe6e4;--ac:#0e8a5f;--acx:#fff;--off:#fff4e0;--dan:#d1382f;--sh:0 1px 2px rgba(16,40,32,.05),0 8px 24px rgba(16,40,32,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1311;--card:#141d1a;--ink:#e9f1ef;--mut:#8fa5a1;--line:#243531;--ac:#3ddc9a;--acx:#06251a;--off:#33281a;--dan:#ff8f85;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
@@ -582,7 +582,31 @@ body.na #app *:not(.spin):not(.lv):not(.wxi):not(.amc):not(.thi):not(.ring):not(
 .bd.fxd{display:inline-flex;align-items:center;gap:4px;background:rgba(10,132,255,.2);color:#64a8ff}
 html.mlock,html.mlock body{overflow:hidden!important;overscroll-behavior:none}.ov,.mo,.crp,.sessmo{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 button.thb.ld svg{animation:spin1 .8s linear infinite}
-</style></head>
+</style><style id="glassCss">
+/* ===== Liquid Glass (admin yoqadi, hamma uchun) ===== */
+html[data-ui="glass"]{--bg:#EAF2F4;--card:#fff;--ink:#14181F;--mut:#566073;--line:rgba(20,24,31,.10);--ac:#16a34a;--acx:#fff;--fill:rgba(20,24,31,.06);--gc:rgba(255,255,255,.60);--sh:0 10px 30px rgba(40,60,120,.10);--gb:rgba(255,255,255,.92);--gbar:rgba(255,255,255,.72);--g1:rgba(123,224,164,.55);--g2:rgba(157,184,255,.50);--g3:rgba(226,182,255,.50);--gbase:linear-gradient(160deg,#E6F6EC,#EAF1FF 55%,#F6E9FF)}
+html[data-ui="glass"][data-theme="dark"]{--bg:#070B14;--card:#121a2b;--ink:#EEF2FA;--mut:#A6AEC2;--line:rgba(255,255,255,.12);--ac:#34d399;--acx:#04130c;--fill:rgba(255,255,255,.08);--gc:rgba(255,255,255,.08);--sh:0 10px 30px rgba(0,0,0,.4);--gb:rgba(255,255,255,.14);--gbar:rgba(20,26,42,.78);--g1:rgba(16,185,129,.35);--g2:rgba(99,102,241,.40);--g3:rgba(236,72,153,.22);--gbase:linear-gradient(160deg,#070B14,#0a1020)}
+@media (prefers-color-scheme:dark){html[data-ui="glass"]:not([data-theme="light"]){--bg:#070B14;--card:#121a2b;--ink:#EEF2FA;--mut:#A6AEC2;--line:rgba(255,255,255,.12);--ac:#34d399;--acx:#04130c;--fill:rgba(255,255,255,.08);--gc:rgba(255,255,255,.08);--sh:0 10px 30px rgba(0,0,0,.4);--gb:rgba(255,255,255,.14);--gbar:rgba(20,26,42,.78);--g1:rgba(16,185,129,.35);--g2:rgba(99,102,241,.40);--g3:rgba(236,72,153,.22);--gbase:linear-gradient(160deg,#070B14,#0a1020)}}
+html[data-ui="glass"] body:not(.hasbg)::before{background:radial-gradient(420px 420px at 100% -4%,var(--g1),transparent 70%),radial-gradient(420px 420px at -12% 46%,var(--g2),transparent 70%),radial-gradient(400px 400px at 106% 100%,var(--g3),transparent 70%),var(--gbase)}
+html[data-ui="glass"] :is(.k,.add,.sc,.mc,.a2box){border:1px solid var(--gb);border-radius:26px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+html[data-ui="glass"] :is(.r,.tk){border:1px solid var(--gb);border-radius:20px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+html[data-ui="glass"] .wdg{border:1px solid var(--gb);border-radius:28px}
+html[data-ui="glass"] .mo{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--gb);border-radius:30px}
+html[data-ui="glass"] :is(.em,.tag,.opt,.tg){border:1px solid var(--gb);border-radius:18px;box-shadow:none}
+html[data-ui="glass"] h1{font-weight:800;letter-spacing:-.02em}
+html[data-ui="glass"] button.pri{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 78%,#fff),var(--ac));color:var(--acx);border-radius:99px;box-shadow:0 8px 18px color-mix(in srgb,var(--ac) 32%,transparent)}
+html[data-ui="glass"] :is(.tabs,.chips) button{border:1px solid transparent}
+html[data-ui="glass"] :is(.tabs,.chips) .on{background:var(--ink);color:var(--bg);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+html[data-ui="glass"] .tabs .on .bdg{background:var(--dan);color:#fff}
+html[data-ui="glass"] input:not([type=checkbox]):not([type=radio]),html[data-ui="glass"] select,html[data-ui="glass"] textarea{border-radius:14px}
+@media(max-width:700px){
+html[data-ui="glass"] .tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;margin:0;padding:6px;gap:4px;border-radius:34px;background:var(--gbar);border:1px solid var(--gb);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 14px 36px rgba(40,60,120,.22)}
+html[data-ui="glass"] .tabs button{background:transparent;min-height:46px;border-radius:26px;flex:none}
+html[data-ui="glass"] body:has(.tabs){padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media print{html[data-ui="glass"] .tabs{display:none}}
+</style>
+</head>
 <body>
 <div id="app"></div><div id="mo"></div><div id="print"></div><div id="pb"></div>
 <script>
@@ -2012,7 +2036,9 @@ function bgPick(file,done){const r=new FileReader();r.onload=()=>{const im=new I
  const icStore=(c,done)=>{const u=c.toDataURL("image/png");api({action:"iconSet",pin:PIN,data:u}).then(q=>{if(q&&q.ok){try{localStorage.setItem("ish_icon",u);localStorage.setItem("ish_icon_v",q.v)}catch(e){}icApply();done(true)}else done(false)}).catch(()=>done(false))};
  function icManifest(u){try{const l=document.querySelector('link[rel="manifest"]');if(!l)return;if(l.dataset.o===undefined)l.dataset.o=l.getAttribute("href")||"";if(!u){if(l.dataset.o&&l.href!==new URL(l.dataset.o,location.href).href)l.href=l.dataset.o;return}
   fetch(l.dataset.o).then(r=>r.json()).then(m=>{const b=new URL(l.dataset.o,location.href);m.start_url=new URL(m.start_url||".",b).href;m.scope=new URL(m.scope||".",b).href;m.id=m.id||m.start_url;m.icons=[{src:u,sizes:"192x192",type:"image/png",purpose:"any"},{src:u,sizes:"512x512",type:"image/png",purpose:"any"}];l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}))}).catch(()=>{})}catch(e){}}
- function icSync(){let v="";try{v=localStorage.getItem("ish_icon_v")||""}catch(e){}api({action:"iconGet",v}).then(q=>{if(!q||!q.ok)return;try{if(!q.v){localStorage.removeItem("ish_icon");localStorage.removeItem("ish_icon_v")}else if(q.data){localStorage.setItem("ish_icon",q.data);localStorage.setItem("ish_icon_v",q.v)}}catch(e){}icApply()}).catch(()=>{})}
+ const uiGet=()=>{try{return localStorage.getItem("ish_ui")||""}catch(e){return ""}};
+ function uiApply(){if(uiGet()==="glass")document.documentElement.setAttribute("data-ui","glass");else document.documentElement.removeAttribute("data-ui")}
+ function icSync(){let v="";try{v=localStorage.getItem("ish_icon_v")||""}catch(e){}api({action:"iconGet",v}).then(q=>{if(!q||!q.ok)return;if(typeof q.ui==="string"){try{q.ui?localStorage.setItem("ish_ui",q.ui):localStorage.removeItem("ish_ui")}catch(e){}uiApply()}try{if(!q.v){localStorage.removeItem("ish_icon");localStorage.removeItem("ish_icon_v")}else if(q.data){localStorage.setItem("ish_icon",q.data);localStorage.setItem("ish_icon_v",q.v)}}catch(e){}icApply()}).catch(()=>{})}
  const icSvg=(svg,done)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;c.getContext("2d").drawImage(im,0,0,192,192);icStore(c,done)};im.onerror=()=>done(false);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)};
  const icFile=(file,done)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d"),m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;x.beginPath();x.moveTo(42,0);x.arcTo(192,0,192,192,42);x.arcTo(192,192,0,192,42);x.arcTo(0,192,0,0,42);x.arcTo(0,0,192,0,42);x.closePath();x.clip();x.drawImage(im,sx,sy,m,m,0,0,192,192);icStore(c,done)};im.onerror=()=>done(false);im.src=r.result};r.onerror=()=>done(false);r.readAsDataURL(file)};
 window.openBg=function(){const ov=mk("div","ov"),m=mk("div","mo");m.style.cssText="max-width:380px;width:100%;padding:18px";
@@ -2030,6 +2056,9 @@ window.openBg=function(){const ov=mk("div","ov"),m=mk("div","mo");m.style.cssTex
   row("Bayram bezagi",nyOn()||hlOn(),()=>{const on=nyOn()||hlOn();lsSet("ish_ny",on?"0":"");lsSet("ish_hl",on?"0":"");nyApply();hlApply();render();paint()});
   m.appendChild(mk("p","",'<span style="color:var(--mut);font-size:.85em">Klaviatura: ? tugmasini bosing, tez tugmalar ro‘yxati chiqadi</span>'))}
   if(typeof admin!=="undefined"&&admin){const on=logoOn(),lr=mk("div","lgrow","<span>ISHONCH logotipi</span>"),sw=mk("button","sw2"+(on?" on":""));sw.type="button";sw.setAttribute("aria-label","Logotip");sw.onclick=()=>{lsSet("ish_logo",logoOn()?"0":"1");render();paint()};lr.appendChild(sw);m.appendChild(lr)}
+  if(typeof admin!=="undefined"&&admin&&!A2){const ct=mk("div","",'<div style="font-weight:600;margin:14px 0 2px">Sayt dizayni</div><div style="color:var(--mut);font-size:.85em;margin-bottom:8px">Hamma foydalanuvchilar uchun o‘zgaradi</div>'),g2=mk("div","","");g2.style.cssText="display:flex;gap:8px";const er2=mk("p","er","");er2.style.margin="6px 0 0";
+   [["","Standart"],["glass","Liquid Glass"]].forEach(([k,lb])=>{const b=mk("button",uiGet()===k?"pri":"",lb);b.type="button";b.style.flex="1";b.onclick=()=>{api({action:"uiSet",pin:PIN,th:k}).then(q=>{if(q&&q.ok){try{k?localStorage.setItem("ish_ui",k):localStorage.removeItem("ish_ui")}catch(e){}uiApply();paint()}else er2.textContent="Saqlab bo‘lmadi"}).catch(()=>{er2.textContent="Saqlab bo‘lmadi"})};g2.appendChild(b)});
+   ct.append(g2,er2);m.appendChild(ct)}
   if(typeof admin!=="undefined"&&admin&&!A2){const cur=icGet(),t=mk("div","","");t.innerHTML='<div style="font-weight:600;margin:14px 0 2px">Sayt ikonkasi</div><div style="color:var(--mut);font-size:.85em;margin-bottom:8px">Hamma foydalanuvchilar uchun: brauzer tabi va ekranga qo‘shish ikonkasi. Allaqachon o‘rnatilgan ilovalarda o‘zgarmaydi</div>';
    const g=mk("div","icg"),bt=(img,on,fn,lb)=>{const b=mk("button","icb"+(on?" on":""));b.type="button";b.setAttribute("aria-label",lb);b.style.backgroundImage=img;b.onclick=fn;g.appendChild(b)};
    const er=mk("p","er","");er.style.margin="6px 0 0";
@@ -2042,6 +2071,6 @@ window.openBg=function(){const ov=mk("div","ov"),m=mk("div","mo");m.style.cssTex
   const ft=mk("div","pf"),rm=mk("button","",""),ok=mk("button","pri","Tayyor");rm.textContent="Fonni olib tashlash";rm.type=ok.type="button";rm.disabled=!v;
   rm.onclick=()=>{try{localStorage.removeItem("ish_bg")}catch(e){}bgApply();paint()};ok.onclick=()=>ov.remove();ft.append(rm,ok);m.appendChild(ft)};
  paint();document.body.appendChild(ov)};
-bgApply();icApply();icSync();
+bgApply();icApply();uiApply();icSync();document.addEventListener("visibilitychange",()=>{if(!document.hidden)icSync()});
 })();
 </script></body></html>
