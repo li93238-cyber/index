@@ -588,6 +588,8 @@ body.na #app *:not(.spin):not(.lv):not(.wxi):not(.amc):not(.thi):not(.ring):not(
 .bd.fxd{display:inline-flex;align-items:center;gap:4px;background:rgba(10,132,255,.2);color:#64a8ff}
 html.mlock,html.mlock body{overflow:hidden!important;overscroll-behavior:none}.ov,.mo,.crp,.sessmo{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 button.thb.ld svg{animation:spin1 .8s linear infinite}
+html{background:var(--bg);min-height:100%}body::before{bottom:calc(-1*env(safe-area-inset-bottom,0px) - 60px)!important;top:-60px!important}
+.chips,.tabs{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 </style><style id="glassCss">
 .bar>div:first-child{min-width:0;flex:1}.bar .sub{font-size:.8em;line-height:1.25}.bar button.pri{flex:none;white-space:nowrap}
 @media(max-width:700px){.bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 12px 10px 16px!important;border-radius:28px;border:.5px solid var(--line);background:var(--gc);-webkit-backdrop-filter:saturate(180%) blur(26px);backdrop-filter:saturate(180%) blur(26px);box-shadow:0 14px 36px rgba(0,0,0,.22)}
@@ -1334,7 +1336,7 @@ const dayH=t=>`<div class="dh" style="--c:#0a84ff"><span class="dhi">${svgI("cal
  new MutationObserver(upd).observe(document.body,{childList:true,subtree:true});upd();
  document.addEventListener("touchmove",e=>{if(!document.documentElement.classList.contains("mlock"))return;
   let el=e.target.closest?e.target.closest(".mo,.crpw,.crp"):null;if(!el){e.preventDefault();return}
-  let sc=el;while(sc&&sc!==document.body){if(sc.scrollHeight>sc.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(sc).overflowY))return;sc=sc.parentElement}
+  let sc=e.target.nodeType===1?e.target:e.target.parentElement;while(sc&&sc!==document.body){const cs=getComputedStyle(sc);if(sc.scrollHeight>sc.clientHeight+1&&/(auto|scroll)/.test(cs.overflowY))return;if(sc.scrollWidth>sc.clientWidth+1&&/(auto|scroll)/.test(cs.overflowX))return;sc=sc.parentElement}
   e.preventDefault()},{passive:false})})();
 const themeBtn=()=>`<button class="thb${thAnim?" pop":""}" data-a="theme" aria-label="Tema"><span class="thi">${TI[T]}</span><span>${TN[T]}</span></button>`;let T="auto";try{T=localStorage.getItem("ish_theme")||"auto"}catch(e){}
 const applyT=()=>{const x=document.documentElement;T==="auto"?x.removeAttribute("data-theme"):x.setAttribute("data-theme",T)};
