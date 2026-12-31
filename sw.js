@@ -46,3 +46,18 @@ async function akj_run(id){
 /*AKJOB_END*/
 
 self.addEventListener("message", e => { const d = e.data; if (d && d.t === "akrun") e.waitUntil(akj_run(d.id).catch(() => {})); });
+
+// Push bildirishnomalar (Firebase). Ma'lumot-xabar keladi: {title, body, url}
+self.addEventListener("push", e => {
+  let d = {};
+  try { const j = e.data && e.data.json(); d = (j && j.data) || j || {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.title || "Tushlik puli", { body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./" } }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const u = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(L => {
+    for (const c of L) if ("focus" in c) return c.focus();
+    return self.clients.openWindow(u);
+  }));
+});
